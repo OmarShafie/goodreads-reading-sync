@@ -21,9 +21,11 @@ The workflow runs daily at 05:17 UTC and can also be started manually from the *
 
 ## How it works
 
-Goodreads' retired public API is not used. The script reads the legacy public shelf RSS feeds, which do not require API keys for public shelves. Custom shelf names are URL-encoded automatically.
+Goodreads retired its shelf RSS feeds in late October 2026 (every `/review/list_rss/` URL now returns 404), and shelf pages require sign-in. The script now reads the public embeddable shelf widget (`/review/custom_widget/<user>`), which needs no key. Custom shelf names are URL-encoded automatically.
 
-The snapshot includes each book’s `tags`/`shelves` membership inferred from the configured shelf feeds, including `audio`. It also stores a `progress` object only when the RSS feed exposes recognizable progress fields; the script never estimates progress. Goodreads public RSS may not expose current page or percentage complete, so these fields can remain null.\n\nThe script fetches all configured shelves before writing files. If any shelf request fails, the run fails and the last successful snapshot is preserved. It never writes to Goodreads.
+The snapshot includes each book’s `tags`/`shelves` membership inferred from the configured shelf feeds, including `audio`. The widget gives title, author, review link, cover and star rating only: no dates, page counts or progress, so `progress` is always null.
+
+The script fetches all configured shelves before writing files. If any shelf request fails, the run fails and the last successful snapshot is preserved. It never writes to Goodreads.
 
 ## First run
 
@@ -37,5 +39,5 @@ If Goodreads blocks the feed or the profile/shelves are not public, the action w
 ## Limits and privacy
 
 - This repository is public, so the resulting shelf snapshot and reading history are public too.
-- Goodreads RSS feeds may limit the number of books returned per page. The script checks pages until the feed ends, with a safety limit of 20 pages per shelf.
-- Since late October 2026 Goodreads returns 404 for the shelf RSS feed unless the private RSS key is included. Copy the `key=` value from the RSS link at the bottom of your Goodreads "My Books" page (desktop site) and save it as the repository secret `GOODREADS_RSS_KEY`. No other credentials are required.
+- The widget returns at most 100 books per request, with no pagination. Each shelf is read newest-first and oldest-first; when the two overlap the shelf is complete. Bigger shelves (currently `to-read`) keep only their newest and oldest 100 books, and `complete_shelves` in the snapshot marks them `false`.
+- No credentials, API keys, or personal access tokens are required.
