@@ -16,6 +16,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 USER_ID = os.environ.get("GOODREADS_USER_ID", "34901135")
+# Private RSS key from the "RSS" link on the Goodreads "My Books" page. Since late
+# October 2026 the feed returns 404 without it. Kept in a repository secret, never logged.
+RSS_KEY = os.environ.get("GOODREADS_RSS_KEY", "").strip()
 SHELVES = [
     "1st_priority",
     "next",
@@ -75,7 +78,10 @@ def parse_item(item: ET.Element) -> dict:
 
 
 def fetch_page(shelf: str, page: int) -> list[dict]:
-    query = urllib.parse.urlencode({"shelf": shelf, "page": page})
+    params = {"shelf": shelf, "page": page}
+    if RSS_KEY:
+        params["key"] = RSS_KEY
+    query = urllib.parse.urlencode(params)
     url = f"{BASE_URL}?{query}"
     request = urllib.request.Request(
         url,
@@ -88,6 +94,16 @@ def fetch_page(shelf: str, page: int) -> list[dict]:
         with urllib.request.urlopen(request, timeout=30) as response:
             status = response.status
             body = response.read()
+    except urllib.error.HTTPError as exc:
+        hint = ""
+        if exc.code == 404:
+            hint = (
+                " (Goodreads returns 404 when the RSS key is missing or wrong; set the"
+                " GOODREADS_RSS_KEY repository secret from the RSS link on your My Books page)"
+                if not RSS_KEY
+                else " (check that the GOODREADS_RSS_KEY secret matches your current RSS link)"
+            )
+        raise RuntimeError(f"Could not fetch shelf={shelf!r}, page={page}: HTTP {exc.code}{hint}") from None
     except (urllib.error.URLError, TimeoutError) as exc:
         raise RuntimeError(f"Could not fetch shelf={shelf!r}, page={page}: {exc}") from exc
 

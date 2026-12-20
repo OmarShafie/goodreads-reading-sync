@@ -38,4 +38,4 @@ If Goodreads blocks the feed or the profile/shelves are not public, the action w
 
 - This repository is public, so the resulting shelf snapshot and reading history are public too.
 - Goodreads RSS feeds may limit the number of books returned per page. The script checks pages until the feed ends, with a safety limit of 20 pages per shelf.
-- No credentials, API keys, or personal access tokens are required.
+- Since late October 2026 Goodreads returns 404 for the shelf RSS feed unless the private RSS key is included. Copy the `key=` value from the RSS link at the bottom of your Goodreads "My Books" page (desktop site) and save it as the repository secret `GOODREADS_RSS_KEY`. No other credentials are required.

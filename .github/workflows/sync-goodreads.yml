@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch Goodreads shelves
+        env:
+          GOODREADS_RSS_KEY: ${{ secrets.GOODREADS_RSS_KEY }}
         run: python sync_goodreads.py
 
       - name: Commit updated snapshot
