@@ -12,7 +12,7 @@
   },
   "partial_note": "A shelf marked false in complete_shelves holds only its newest and oldest 100 books (widget limit).",
   "goodreads_user_id": "34901135",
-  "retrieved_at_utc": "2026-12-24T12:30:57+00:00",
+  "retrieved_at_utc": "2026-12-25T12:16:53+00:00",
   "shelves": {
     "1st_priority": [
       {
@@ -2016,7 +2016,7 @@
       {
         "goodreads_book_id": "58421771",
         "title": "البصائر والذخائر",
-        "author": "Abu Hayyan Al-Tawhidi",
+        "author": "أبو حيان التوحيدي",
         "link": "https://www.goodreads.com/review/show/5058334464",
         "user_rating": "0",
         "cover_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1624616589l/58421771._SX50_.jpg",
@@ -2911,7 +2911,7 @@
       {
         "goodreads_book_id": "6076420",
         "title": "الإمتاع والمؤانسة",
-        "author": "Abu Hayyan Al-Tawhidi",
+        "author": "أبو حيان التوحيدي",
         "link": "https://www.goodreads.com/review/show/3311329764",
         "user_rating": "0",
         "cover_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1355999141l/6076420._SX50_.jpg",
