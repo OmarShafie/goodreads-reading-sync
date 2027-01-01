@@ -12,7 +12,7 @@
   },
   "partial_note": "A shelf marked false in complete_shelves holds only its newest and oldest 100 books (widget limit).",
   "goodreads_user_id": "34901135",
-  "retrieved_at_utc": "2026-12-31T13:10:02+00:00",
+  "retrieved_at_utc": "2027-01-01T13:42:12+00:00",
   "shelves": {
     "1st_priority": [
       {
@@ -500,21 +500,6 @@
         "link": "https://www.goodreads.com/review/show/4377672245",
         "user_rating": "0",
         "cover_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1352484903l/16138715._SY75_.jpg",
-        "shelves": [
-          "1st_priority"
-        ],
-        "tags": [
-          "1st_priority"
-        ],
-        "progress": null
-      },
-      {
-        "goodreads_book_id": "27261657",
-        "title": "معالم السنة النبوية",
-        "author": "صالح أحمد الشامي",
-        "link": "https://www.goodreads.com/review/show/4249481667",
-        "user_rating": "0",
-        "cover_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1512050538l/27261657._SY75_.jpg",
         "shelves": [
           "1st_priority"
         ],
@@ -3642,6 +3627,21 @@
         ],
         "tags": [
           "audio",
+          "currently-reading"
+        ],
+        "progress": null
+      },
+      {
+        "goodreads_book_id": "27261657",
+        "title": "معالم السنة النبوية",
+        "author": "صالح أحمد الشامي",
+        "link": "https://www.goodreads.com/review/show/4249481667",
+        "user_rating": "0",
+        "cover_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1512050538l/27261657._SY75_.jpg",
+        "shelves": [
+          "currently-reading"
+        ],
+        "tags": [
           "currently-reading"
         ],
         "progress": null
@@ -9535,9 +9535,9 @@
     ]
   },
   "shelf_counts": {
-    "1st_priority": 39,
+    "1st_priority": 38,
     "next": 183,
-    "currently-reading": 17,
+    "currently-reading": 18,
     "to-read": 200,
     "read": 112,
     "audio": 66
