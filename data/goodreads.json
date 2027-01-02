@@ -12,7 +12,7 @@
   },
   "partial_note": "A shelf marked false in complete_shelves holds only its newest and oldest 100 books (widget limit).",
   "goodreads_user_id": "34901135",
-  "retrieved_at_utc": "2027-01-01T13:42:12+00:00",
+  "retrieved_at_utc": "2027-01-02T12:17:09+00:00",
   "shelves": {
     "1st_priority": [
       {
@@ -3679,6 +3679,21 @@
     ],
     "to-read": [
       {
+        "goodreads_book_id": "251290395",
+        "title": "دليل تربية الأبناء",
+        "author": "أحمد سالم",
+        "link": "https://www.goodreads.com/review/show/9240941324",
+        "user_rating": "0",
+        "cover_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1776764556l/251290395._SX50_.jpg",
+        "shelves": [
+          "to-read"
+        ],
+        "tags": [
+          "to-read"
+        ],
+        "progress": null
+      },
+      {
         "goodreads_book_id": "13604957",
         "title": "شروط الأئمة الخمسة: البخاري ومسلم وأبي داود والترمذي والنسائي",
         "author": "أبو بكر محمد بن موسى الحازمي",
@@ -5155,21 +5170,6 @@
         "link": "https://www.goodreads.com/review/show/7463812015",
         "user_rating": "0",
         "cover_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1620695382l/55384168._SX50_.jpg",
-        "shelves": [
-          "to-read"
-        ],
-        "tags": [
-          "to-read"
-        ],
-        "progress": null
-      },
-      {
-        "goodreads_book_id": "6486483",
-        "title": "Emotional Intelligence 2.0",
-        "author": "Travis Bradberry",
-        "link": "https://www.goodreads.com/review/show/7463811495",
-        "user_rating": "0",
-        "cover_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328765863l/6486483._SX50_.jpg",
         "shelves": [
           "to-read"
         ],
